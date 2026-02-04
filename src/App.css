@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg-color: #0b0b0b;
+    --text-color: #f0f0f0;
+    --accent-color: #ffffff;
+    --secondary-text: #888888;
+}
+
+body {
+    cursor: none;
+    /* Hide default cursor for custom one */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--bg-color);
+    position: relative;
+    overflow-x: hidden;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    mix-blend-mode: difference;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 3rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -5px;
+    left: 0;
+    background-color: #fff;
+    transition: width 0.3s ease;
+}
+
+.links a:hover::after {
+    width: 100%;
+}
+
+.section {
+    padding: 8rem 4rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section h2 {
+    font-size: 8vw;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+    margin-bottom: 4rem;
+    text-transform: uppercase;
+    line-height: 0.9;
+    align-self: flex-start;
+}
+
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content {
+    width: 100%;
+    height: 90vh;
+    /* Occupy 90% of screen height to push text to edges */
+    max-width: 1200px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Pushes Name to top, Details to bottom */
+    padding: 2rem 2rem;
+    box-sizing: border-box;
+}
+
+.hero-content h1 {
+    font-size: 8vw;
+    font-weight: 800;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin: 0;
+    color: #fff;
+    text-align: center;
+    /* Center align for consistency */
+}
+
+/* Group Name parts if needed, or rely on text-align center */
+
+.hero-content p.role {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #39ff14;
+    margin: 0;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.hero-content p.description {
+    font-size: 1rem;
+    max-width: 600px;
+    color: var(--secondary-text);
+    line-height: 1.6;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-3d {
+    position: absolute;
+    top: 58%;
+    /* Shifted down to visually center between large Header and small Footer */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Behind content */
+    pointer-events: none;
+}
+
+/* Remove old specific layout overrides or utility classes if they conflict */
+.role {
+    /* Reset old styles */
+    margin-top: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 6rem 2rem 4rem;
+        /* More padding top/bottom */
+        height: 100vh;
+        /* Full height on mobile */
+    }
+
+    .hero-content h1 {
+        font-size: 14vw;
+        /* Larger title on mobile */
+    }
+
+    .hero-content p.role {
+        font-size: 1rem;
+        margin-top: 0;
+    }
+
+    /* Reset old orphan rule */
+    .role {
+        margin-top: 0 !important;
+    }
+
+    .navbar {
+        padding: 1.5rem;
+    }
+
+    .section h2 {
+        font-size: 12vw;
+    }
+
+    .links {
+        display: none;
+    }
+
+    .hero-3d {
+        width: 100%;
+        height: 60%;
+        /* Taller on mobile to fill vertical space */
+        top: 50%;
+        /* Re-center vertically on mobile */
+    }
+
+}

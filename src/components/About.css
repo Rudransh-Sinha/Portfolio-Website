@@ -1,0 +1,28 @@
+.about-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(10px);
+    border-left: 2px solid #39ff14;
+    position: relative;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+
+@media (max-width: 768px) {
+    .about-text p {
+        font-size: 1rem;
+        text-align: left;
+    }
+}
